@@ -1,0 +1,11 @@
+{
+  "name": "Artefact — Devis Peinture",
+  "short_name": "Artefact",
+  "description": "Devis peinture, outils de chantier et assistant IA.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0fdf9",
+  "theme_color": "#0284c7",
+  "lang": "fr",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

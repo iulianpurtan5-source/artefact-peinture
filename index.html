@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0284c7" />
+<meta name="description" content="Artefact — devis peinture sur mobile : surfaces, litres, marges et assistant IA." />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<title>Artefact — Devis Peinture Mobile & Web</title>
+</head>
+<body>
+<datalist id="clientDatalist"></datalist>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div class="phone-shell" id="appRoot">
+
+  <!-- ==================== ACCUEIL ==================== -->
+  <section id="landingView">
+    <div class="hero-bg">
+      <div class="orb orb-1 anim-float"></div>
+      <div class="orb orb-2 anim-float"></div>
+
+      <div class="row between" style="position:relative;z-index:2;">
+        <div class="row" style="gap:9px;">
+          <div style="width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#38bdf8,#34d399);color:#042f2e;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.2);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/><path d="M14.5 17.5 4.5 15"/></svg>
+          </div>
+          <div>
+            <div style="font-weight:800;font-size:16px;">Artefact</div>
+            <div style="font-size:11px;opacity:.92;">Devis Peinture Pro & Particuliers</div>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button type="button" data-action="go-plans" class="glass-pill pressable" style="padding:7px 10px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;">Forfaits</button>
+          <button type="button" data-action="go-auth" data-mode="login" class="glass-pill pressable" style="padding:7px 10px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;">Connexion</button>
+          <button type="button" data-action="toggle-theme" class="glass-pill pressable" style="border-radius:999px;padding:7px 9px;cursor:pointer;" aria-label="Mode nuit / jour">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;position:relative;z-index:2;" class="anim-pop">
+        <span class="glass-pill" style="padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block;"></span>
+          Application mobile de devis peinture • Initialisée à 0 €
+        </span>
+        <h1 style="margin:0 0 10px;font-size:26px;line-height:1.15;font-weight:900;">Chiffrez vos chantiers peinture en quelques clics</h1>
+        <p style="margin:0 0 16px;font-size:13.5px;line-height:1.5;opacity:.95;">Calculez vos surfaces, vos litres et pots de peinture, créez des devis complets en 3 étapes, imprimez-les en PDF et profitez de l'assistant IA intégré.</p>
+        <div class="row wrap">
+          <button type="button" data-action="go-auth" data-mode="login" class="pressable" style="border:none;background:#fff;color:#0369a1;font-weight:800;font-size:13px;padding:11px 15px;border-radius:14px;cursor:pointer;">Se connecter</button>
+          <button type="button" data-action="go-auth" data-mode="signup" class="glass-pill pressable" style="font-weight:700;font-size:13px;padding:11px 14px;border-radius:14px;cursor:pointer;">Créer un compte</button>
+          <button type="button" data-action="demo" class="glass-pill pressable" style="font-weight:700;font-size:13px;padding:11px 14px;border-radius:14px;cursor:pointer;">Essai Démo (0 €)</button>
+        </div>
+      </div>
+
+      <div class="anim-float" style="margin-top:20px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(12px);border-radius:18px;padding:14px;position:relative;z-index:2;">
+        <div class="row between mb8">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;opacity:.9;">Aperçu Devis en direct</span>
+          <span style="background:#34d399;color:#064e3b;font-weight:800;font-size:11px;padding:2px 8px;border-radius:999px;">Initialisé à 0</span>
+        </div>
+        <div class="row between" style="align-items:baseline;">
+          <div><div style="font-size:12px;opacity:.85;">Total TTC estimé</div><div style="font-size:24px;font-weight:900;">0,00 €</div></div>
+          <div style="text-align:right;font-size:12px;opacity:.92;"><div>HT : 0,00 €</div><div>TVA : 0,00 €</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:16px 16px 6px;" class="grid2">
+      <div class="card anim-pop"><div class="feature-icon-box ic-devis">📄</div><div style="font-weight:800;font-size:13px;margin-bottom:4px;">Devis en 3 étapes</div><div class="small muted">Client, travaux et total clair, imprimable en PDF.</div></div>
+      <div class="card anim-pop"><div class="feature-icon-box ic-outils">🛠️</div><div style="font-weight:800;font-size:13px;margin-bottom:4px;">6 Outils Peinture</div><div class="small muted">Surfaces, pots de peinture, marge, chrono, checklist, tarifs.</div></div>
+      <div class="card anim-pop"><div class="feature-icon-box ic-ia">✨</div><div style="font-weight:800;font-size:13px;margin-bottom:4px;">Assistant IA</div><div class="small muted">Décrivez la pièce, ajoutez les lignes au devis en 1 clic.</div></div>
+      <div class="card anim-pop"><div class="feature-icon-box ic-hist">📱</div><div style="font-weight:800;font-size:13px;margin-bottom:4px;">Mode Nuit & Mobile</div><div class="small muted">Données gardées sur l'appareil, lisible sur chantier.</div></div>
+    </div>
+
+    <div id="forfaitsSection" style="padding:12px 16px 10px;">
+      <div class="card">
+        <div class="mb12">
+          <span class="badge-plan">FORFAITS ARTEFACT</span>
+          <h2 style="margin:6px 0 2px;font-size:18px;font-weight:900;">Choisissez votre formule</h2>
+          <p class="small muted" style="margin:0;">Tarif annuel avec -15 % de réduction.</p>
+        </div>
+        <div class="row mb12">
+          <button type="button" data-action="cycle" data-cycle="monthly" class="seg-btn pressable active">Mensuel</button>
+          <button type="button" data-action="cycle" data-cycle="yearly" class="seg-btn pressable">Annuel (-15%)</button>
+        </div>
+        <div id="landingPlansList" class="col" style="gap:12px;"></div>
+        <button type="button" data-action="subscribe" class="btn-primary pressable w100" style="margin-top:14px;">Souscrire à ce forfait →</button>
+      </div>
+    </div>
+
+    <div id="authSection" style="padding:10px 16px 36px;">
+      <div class="card">
+        <div class="row between mb12">
+          <div>
+            <h2 style="margin:0;font-size:18px;font-weight:900;">Connexion & Accès</h2>
+            <p id="selectedPlanSummary" class="small ok" style="margin:3px 0 0;font-weight:700;"></p>
+          </div>
+          <span class="tiny" style="font-weight:700;padding:4px 9px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border-soft);">0 € au départ</span>
+        </div>
+        <div class="row mb12">
+          <button type="button" id="tabLoginBtn" data-action="auth-tab" data-mode="login" class="seg-btn active pressable">Se connecter</button>
+          <button type="button" id="tabSignupBtn" data-action="auth-tab" data-mode="signup" class="seg-btn pressable">Créer un compte</button>
+        </div>
+        <form id="authForm" class="col" autocomplete="on">
+          <div id="signupNameBox" class="hidden">
+            <label class="lbl" for="authName">Nom ou Entreprise</label>
+            <input id="authName" type="text" class="input-field" placeholder="Votre nom ou société" autocomplete="organization" />
+          </div>
+          <div>
+            <label class="lbl" for="authEmail">Adresse email</label>
+            <input id="authEmail" type="email" required class="input-field" placeholder="votre.email@exemple.com" autocomplete="email" />
+          </div>
+          <div>
+            <label class="lbl" for="authPassword">Mot de passe</label>
+            <input id="authPassword" type="password" required minlength="6" class="input-field" placeholder="6 caractères minimum" autocomplete="current-password" />
+          </div>
+          <div id="authError" class="warn hidden" role="alert"></div>
+          <button id="authSubmit" type="submit" class="btn-primary pressable">Se connecter</button>
+        </form>
+        <p class="tiny muted" style="margin:10px 0 0;line-height:1.4;">Le compte est enregistré <strong>sur cet appareil</strong> (mot de passe haché, aucun serveur). Pour retrouver vos devis ailleurs, utilisez l'export dans Profil.</p>
+        <button type="button" data-action="demo" class="btn-secondary pressable w100 mt8">Accès Démo Rapide (tout à 0 €)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APPLICATION ==================== -->
+  <section id="internalApp" class="hidden" style="padding-bottom:92px;">
+    <div style="background:var(--bg-card);border-bottom:1px solid var(--border-soft);padding:11px 14px;position:sticky;top:0;z-index:30;" class="row between">
+      <div class="row" style="gap:9px;">
+        <div style="width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#0284c7,#10b981);color:#fff;display:flex;align-items:center;justify-content:center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:800;font-size:15px;line-height:1.1;">Artefact • Espace Pro</div>
+          <div id="headerPlanBadge" class="tiny ok" style="font-weight:700;"></div>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;">
+        <button type="button" data-action="open-plans" class="btn-secondary btn-sm pressable">Forfaits</button>
+        <button type="button" data-action="toggle-theme" class="btn-secondary btn-sm pressable" aria-label="Mode nuit / jour">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button type="button" data-action="logout" class="btn-secondary btn-sm pressable">Quitter</button>
+      </div>
+    </div>
+
+    <div style="padding:14px 16px;">
+      <div class="total-banner anim-glow">
+        <div class="row between" style="margin-bottom:4px;">
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;opacity:.9;"><span id="bannerNumber">Nouveau devis</span></span>
+          <span id="quoteLinesCount" class="tiny" style="background:rgba(255,255,255,.2);padding:2px 8px;border-radius:999px;font-weight:700;"></span>
+        </div>
+        <div class="row between" style="align-items:flex-end;gap:10px;">
+          <div><div class="tiny" style="opacity:.88;">Net à payer TTC</div><div id="bannerTTC" style="font-size:26px;font-weight:900;line-height:1.05;">0,00 €</div></div>
+          <div style="text-align:right;font-size:12px;line-height:1.45;">
+            <div>HT : <strong id="bannerHT">0,00 €</strong></div>
+            <div>TVA : <strong id="bannerVAT">0,00 €</strong></div>
+            <div>Remise : <strong id="bannerDisc">0,00 €</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB DEVIS -->
+      <div id="view-devis" class="app-tab">
+        <div class="row mb12" style="gap:6px;">
+          <button type="button" data-action="step" data-step="1" class="seg-btn pressable active">1. Client</button>
+          <button type="button" data-action="step" data-step="2" class="seg-btn pressable">2. Travaux</button>
+          <button type="button" data-action="step" data-step="3" class="seg-btn pressable">3. Résumé</button>
+        </div>
+
+        <div id="quoteStep1" class="card">
+          <h3 class="title">Étape 1 — Informations du devis</h3>
+          <p class="small muted" style="margin:0 0 12px;">Renseignez le client ou laissez vide pour un brouillon à 0 €.</p>
+          <div class="col">
+            <div><label class="lbl" for="q-client">Nom du client</label><input id="q-client" type="text" list="clientDatalist" class="input-field" placeholder="Ex. Mme Martin / M. Dupont" /></div>
+            <div><label class="lbl" for="q-address">Adresse du chantier</label><input id="q-address" type="text" class="input-field" placeholder="Ex. 12 rue des Lilas" /></div>
+            <div class="grid2">
+              <div>
+                <label class="lbl" for="q-property">Type de local</label>
+                <select id="q-property" class="input-field">
+                  <option>Appartement / Maison</option><option>Bureau / Commerce</option><option>Cage d'escalier / Copro</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="q-vat">TVA</label>
+                <select id="q-vat" class="input-field">
+                  <option value="0">0 %</option><option value="5.5">5,5 % (Énergie)</option><option value="10">10 % (Rénovation)</option><option value="20">20 % (Standard)</option>
+                </select>
+              </div>
+            </div>
+            <div><label class="lbl" for="q-notes">Notes / conditions (optionnel)</label><textarea id="q-notes" rows="2" class="input-field" placeholder="Ex. Fournitures incluses, travaux sous 2 semaines"></textarea></div>
+            <button type="button" data-action="step" data-step="2" class="btn-primary pressable">Suivant : Ajouter des travaux →</button>
+          </div>
+        </div>
+
+        <div id="quoteStep2" class="card hidden">
+          <h3 class="title">Étape 2 — Travaux & Lignes</h3>
+          <p class="small muted" style="margin:0 0 12px;">Ajoutez une ligne, puis ajustez la quantité et le prix unitaire.</p>
+          <div class="row wrap mb12">
+            <button type="button" data-action="add-line" data-label="Travaux de peinture" class="btn-secondary btn-sm pressable">+ Ligne</button>
+            <button type="button" data-action="add-line" data-label="Peinture murs (2 couches)" class="btn-secondary btn-sm pressable">+ Murs</button>
+            <button type="button" data-action="add-line" data-label="Peinture plafond" class="btn-secondary btn-sm pressable">+ Plafond</button>
+            <button type="button" data-action="add-line" data-label="Boiseries / plinthes" data-unit="ml" class="btn-secondary btn-sm pressable">+ Boiseries</button>
+          </div>
+          <div id="quoteLines" class="col"></div>
+          <div class="row" style="margin-top:14px;">
+            <button type="button" data-action="step" data-step="1" class="btn-secondary pressable" style="flex:1;">← Retour</button>
+            <button type="button" data-action="step" data-step="3" class="btn-primary pressable" style="flex:1.4;">Résumé →</button>
+          </div>
+        </div>
+
+        <div id="quoteStep3" class="card hidden">
+          <h3 class="title">Étape 3 — Remise, Acompte & Export</h3>
+          <p class="small muted" style="margin:0 0 12px;">Remise en € (sur le HT) et acompte en % du TTC.</p>
+          <div class="grid2 mb12">
+            <div><label class="lbl" for="q-discount">Remise (€)</label><input id="q-discount" type="number" inputmode="decimal" min="0" step="0.01" class="input-field" /></div>
+            <div><label class="lbl" for="q-deposit">Acompte (%)</label><input id="q-deposit" type="number" inputmode="decimal" min="0" max="100" step="1" class="input-field" /></div>
+          </div>
+          <div class="soft-box mb12">
+            <div class="kv"><span>Client :</span><strong id="recapClient"></strong></div>
+            <div class="kv"><span>Total HT brut :</span><strong id="recapRaw"></strong></div>
+            <div class="kv"><span>Remise :</span><strong id="recapDisc"></strong></div>
+            <div class="kv"><span>Net HT :</span><strong id="recapNet"></strong></div>
+            <div class="kv"><span>TVA (<span id="recapVatRate"></span>) :</span><strong id="recapVAT"></strong></div>
+            <div class="kv ok" style="font-size:15px;"><strong>Total TTC :</strong><strong id="recapTTC"></strong></div>
+            <div class="kv muted small" style="margin:0;"><span>Acompte demandé :</span><strong id="recapDeposit"></strong></div>
+            <div class="kv muted small" style="margin:4px 0 0;"><span>Solde à la fin du chantier :</span><strong id="recapBalance"></strong></div>
+          </div>
+          <div class="grid2">
+            <button type="button" data-action="save-quote" class="btn-primary pressable">Sauvegarder</button>
+            <button type="button" data-action="print-current" class="btn-secondary pressable">Imprimer / PDF</button>
+          </div>
+          <button type="button" data-action="new-quote" class="btn-secondary pressable w100 mt8">Nouveau devis (à 0)</button>
+        </div>
+      </div>
+
+      <!-- TAB OUTILS -->
+      <div id="view-outils" class="app-tab hidden">
+        <div class="card mb12"><h3 class="title">6 Outils Peinture & Chantier</h3><p class="small muted" style="margin:0;">Tous les champs démarrent à 0. Vos réglages sont conservés.</p></div>
+
+        <div class="card mb12">
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px;">1. Calculateur Surface Murs (m²)</div>
+          <div class="grid3 mb8">
+            <div><label class="lbl-s" for="wallL">Longueur (m)</label><input id="wallL" type="number" inputmode="decimal" min="0" step="0.1" value="0" class="input-field" /></div>
+            <div><label class="lbl-s" for="wallW">Largeur (m)</label><input id="wallW" type="number" inputmode="decimal" min="0" step="0.1" value="0" class="input-field" /></div>
+            <div><label class="lbl-s" for="wallH">Hauteur (m)</label><input id="wallH" type="number" inputmode="decimal" min="0" step="0.1" value="0" class="input-field" /></div>
+          </div>
+          <div class="mb8"><label class="lbl-s" for="wallOpen">Ouvertures à déduire : portes, fenêtres (m²)</label><input id="wallOpen" type="number" inputmode="decimal" min="0" step="0.1" value="0" class="input-field" /></div>
+          <div class="row between small">
+            <span>Murs nets : <strong id="wallAreaOut">0,00 m²</strong> • Plafond : <strong id="ceilAreaOut">0,00 m²</strong></span>
+          </div>
+          <div class="row wrap mt8">
+            <button type="button" data-action="send-wall" class="btn-secondary btn-sm pressable">+ Murs au devis</button>
+            <button type="button" data-action="send-ceil" class="btn-secondary btn-sm pressable">+ Plafond au devis</button>
+            <button type="button" data-action="wall-to-paint" class="btn-secondary btn-sm pressable">→ Calcul litres</button>
+          </div>
+        </div>
+
+        <div class="card mb12">
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px;">2. Besoin en Litres & Pots</div>
+          <div class="grid3 mb8">
+            <div><label class="lbl-s" for="paintSurface">Surface (m²)</label><input id="paintSurface" type="number" inputmode="decimal" min="0" step="0.1" value="0" class="input-field" /></div>
+            <div><label class="lbl-s" for="paintCoats">Couches</label><input id="paintCoats" type="number" inputmode="numeric" min="0" step="1" value="0" class="input-field" /></div>
+            <div><label class="lbl-s" for="paintYield">Rendement (m²/L)</label><input id="paintYield" type="number" inputmode="decimal" min="0" step="0.5" value="0" class="input-field" /></div>
+          </div>
+          <div class="small">Litres : <strong id="paintLiters">0,0 L</strong> • Pots 10 L : <strong id="paintPots10">0</strong> • Pots 2,5 L : <strong id="paintPots25">0</strong></div>
+          <div class="tiny muted" style="margin-top:4px;">Rendement typique d'une peinture murale : 8 à 12 m²/L par couche.</div>
+        </div>
+
+        <div class="card mb12">
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px;">3. Marge & Bénéfice Net</div>
+          <div class="grid2 mb8">
+            <div><label class="lbl-s" for="marginPrice">Prix facturé HT (€)</label><input id="marginPrice" type="number" inputmode="decimal" min="0" step="1" value="0" class="input-field" /></div>
+            <div><label class="lbl-s" for="marginCost">Coûts : peinture + main d'œuvre (€)</label><input id="marginCost" type="number" inputmode="decimal" min="0" step="1" value="0" class="input-field" /></div>
+          </div>
+          <div class="small">Bénéfice : <strong id="marginProfit">0,00 €</strong> • Taux de marge : <strong id="marginRate">0,0 %</strong></div>
+          <button type="button" data-action="margin-from-quote" class="btn-secondary btn-sm pressable mt8">Reprendre le net HT du devis</button>
+        </div>
+
+        <div class="card mb12">
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px;">4. Chronomètre Chantier</div>
+          <div class="row between">
+            <div id="chronoDisplay" style="font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;">00:00:00</div>
+            <div class="row" style="gap:6px;">
+              <button type="button" data-action="chrono-start" class="btn-primary pressable" style="padding:7px 11px;" aria-label="Démarrer">▶</button>
+              <button type="button" data-action="chrono-pause" class="btn-secondary pressable" style="padding:7px 11px;" aria-label="Pause">⏸</button>
+              <button type="button" data-action="chrono-reset" class="btn-secondary pressable" style="padding:7px 11px;" aria-label="Remettre à zéro">↺</button>
+            </div>
+          </div>
+          <div class="row mt8"><label class="lbl-s" for="chronoRate" style="margin:0;white-space:nowrap;">Taux horaire (€/h)</label><input id="chronoRate" type="number" inputmode="decimal" min="0" step="1" value="0" class="input-field" style="max-width:90px;" /><span class="small">Main d'œuvre : <strong id="chronoCost">0,00 €</strong></span></div>
+        </div>
+
+        <div class="card mb12">
+          <div class="row between mb8"><span style="font-weight:800;font-size:14px;">5. Checklist Préparation & Finitions</span><span id="checklistPct" class="badge-plan">0 %</span></div>
+          <div class="col" style="gap:6px;font-size:13px;" id="checklist">
+            <label class="row" style="cursor:pointer;"><input type="checkbox" class="chk" data-i="0" /> Protection sols & meubles</label>
+            <label class="row" style="cursor:pointer;"><input type="checkbox" class="chk" data-i="1" /> Lessivage, ponçage & rebouchage</label>
+            <label class="row" style="cursor:pointer;"><input type="checkbox" class="chk" data-i="2" /> Sous-couche & 2 couches de finition</label>
+            <label class="row" style="cursor:pointer;"><input type="checkbox" class="chk" data-i="3" /> Nettoyage final & réception client</label>
+          </div>
+          <button type="button" data-action="checklist-reset" class="btn-secondary btn-sm pressable mt8">Décocher tout</button>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px;">6. Tarifs Unitaires Rapides (€ HT)</div>
+          <div class="grid3 mb8">
+            <div><label class="lbl-s" for="rateWall">Mur (€/m²)</label><input id="rateWall" type="number" inputmode="decimal" min="0" step="0.5" value="0" class="input-field" /></div>
+            <div><label class="lbl-s" for="rateCeiling">Plafond (€/m²)</label><input id="rateCeiling" type="number" inputmode="decimal" min="0" step="0.5" value="0" class="input-field" /></div>
+            <div><label class="lbl-s" for="rateWood">Boiserie (€/ml)</label><input id="rateWood" type="number" inputmode="decimal" min="0" step="0.5" value="0" class="input-field" /></div>
+          </div>
+          <div class="row wrap">
+            <button type="button" data-action="rate-line" data-kind="wall" class="btn-secondary btn-sm pressable">+ Mur (<span id="lblRateWall">0</span> €)</button>
+            <button type="button" data-action="rate-line" data-kind="ceiling" class="btn-secondary btn-sm pressable">+ Plafond (<span id="lblRateCeiling">0</span> €)</button>
+            <button type="button" data-action="rate-line" data-kind="wood" class="btn-secondary btn-sm pressable">+ Boiserie (<span id="lblRateWood">0</span> €)</button>
+          </div>
+          <div class="tiny muted" style="margin-top:6px;">Ces tarifs servent aussi à pré-remplir les prix de l'assistant IA.</div>
+        </div>
+      </div>
+
+      <!-- TAB IA -->
+      <div id="view-ia" class="app-tab hidden">
+        <div class="card mb12">
+          <div class="row between" style="margin-bottom:6px;">
+            <h3 class="title" style="margin:0;">Assistant Artefact IA</h3>
+            <span id="aiQuotaBadge" class="badge-plan"></span>
+          </div>
+          <div class="meter mb8" aria-hidden="true"><span id="aiMeter" style="width:0%"></span></div>
+          <p class="small muted" style="margin:0 0 10px;">Décrivez votre pièce ou chantier (surface, couches, plafond, boiseries, préparation…) pour générer des lignes de devis.</p>
+          <div class="row wrap mb8" style="gap:6px;">
+            <button type="button" data-action="ai-fill" data-text="Peinture chambre 12 m2 en 2 couches" class="btn-secondary btn-sm pressable">Chambre 12 m²</button>
+            <button type="button" data-action="ai-fill" data-text="Rafraîchissement salon 25 m2 murs et plafond avec préparation" class="btn-secondary btn-sm pressable">Salon complet</button>
+            <button type="button" data-action="ai-fill" data-text="Préparation et peinture boiseries" class="btn-secondary btn-sm pressable">Boiseries</button>
+          </div>
+          <label class="lbl-s" for="aiPrompt" style="position:absolute;left:-9999px;">Description du chantier</label>
+          <textarea id="aiPrompt" rows="3" class="input-field" placeholder="Ex. Peindre un bureau de 15 m² avec préparation…"></textarea>
+          <button type="button" id="aiGo" data-action="ai-generate" class="btn-primary pressable w100 mt8">Générer la proposition</button>
+        </div>
+        <div id="aiResult" class="card hidden">
+          <div style="font-weight:800;font-size:14px;margin-bottom:6px;">Proposition prête à ajouter</div>
+          <div id="aiLines" class="col mb8" style="gap:6px;"></div>
+          <div id="aiNote" class="small muted mb12" style="line-height:1.45;"></div>
+          <button type="button" data-action="ai-insert" class="btn-primary pressable w100">+ Ajouter ces lignes au devis</button>
+        </div>
+      </div>
+
+      <!-- TAB AGENDA -->
+      <div id="view-agenda" class="app-tab hidden">
+        <div class="card mb12">
+          <div class="row between mb8">
+            <button type="button" data-action="cal-prev" class="btn-secondary btn-sm pressable" aria-label="Mois précédent">‹</button>
+            <div style="text-align:center;"><div id="calTitle" style="font-weight:800;font-size:16px;text-transform:capitalize;"></div></div>
+            <button type="button" data-action="cal-next" class="btn-secondary btn-sm pressable" aria-label="Mois suivant">›</button>
+          </div>
+          <div class="cal-grid tiny muted" style="text-align:center;font-weight:700;margin-bottom:4px;"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+          <div id="calGrid" class="cal-grid"></div>
+          <div class="row wrap tiny muted" style="margin-top:8px;gap:10px;">
+            <span><i class="dot t-chantier"></i> Chantier</span><span><i class="dot t-rdv"></i> RDV</span><span><i class="dot t-rappel"></i> Rappel</span><span><i class="dot t-note"></i> Note</span>
+            <button type="button" data-action="cal-today" class="btn-secondary btn-sm pressable" style="margin-left:auto;">Aujourd'hui</button>
+          </div>
+        </div>
+        <div class="card mb12">
+          <div class="row between mb8"><h3 class="title" id="dayTitle" style="margin:0;text-transform:capitalize;"></h3><button type="button" data-action="event-new" class="btn-primary btn-sm pressable">+ Ajouter</button></div>
+          <div id="dayList" class="col" style="gap:8px;"></div>
+        </div>
+        <div class="card">
+          <h3 class="title">À venir</h3>
+          <div id="upcomingList" class="col" style="gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB PLUS -->
+      <div id="view-plus" class="app-tab hidden">
+        <div class="card mb12">
+          <h3 class="title">Mon activité</h3>
+          <div id="statsBox" class="grid2"></div>
+        </div>
+        <div class="col">
+          <button type="button" data-action="tab" data-tab="historique" class="card pressable" style="text-align:left;cursor:pointer;color:inherit;font:inherit;"><strong>📁 Historique des devis</strong><div class="small muted">Rechercher, rouvrir, dupliquer, changer le statut</div></button>
+          <button type="button" data-action="tab" data-tab="clients" class="card pressable" style="text-align:left;cursor:pointer;color:inherit;font:inherit;"><strong>👥 Carnet de clients</strong><div class="small muted">Coordonnées, devis en un clic</div></button>
+          <button type="button" data-action="tab" data-tab="profil" class="card pressable" style="text-align:left;cursor:pointer;color:inherit;font:inherit;"><strong>👤 Profil &amp; forfait</strong><div class="small muted">Entreprise, abonnement, données</div></button>
+        </div>
+      </div>
+
+      <!-- TAB CLIENTS -->
+      <div id="view-clients" class="app-tab hidden">
+        <button type="button" data-action="tab" data-tab="plus" class="btn-secondary btn-sm pressable mb12">← Plus</button>
+        <div class="card mb12">
+          <div class="row between mb8"><h3 class="title" style="margin:0;">Carnet de clients</h3><button type="button" data-action="client-new" class="btn-primary btn-sm pressable">+ Client</button></div>
+          <label for="clientSearch" class="lbl-s" style="position:absolute;left:-9999px;">Rechercher</label>
+          <input id="clientSearch" type="search" class="input-field" placeholder="Rechercher un nom, un téléphone, une adresse…" />
+        </div>
+        <div id="clientList" class="col"></div>
+      </div>
+
+      <!-- TAB HISTORIQUE -->
+      <div id="view-historique" class="app-tab hidden">
+        <button type="button" data-action="tab" data-tab="plus" class="btn-secondary btn-sm pressable mb12">← Plus</button>
+        <div class="card mb12">
+          <div class="row between mb8"><h3 class="title" style="margin:0;">Historique des Devis</h3><span id="historyStats" class="badge-plan"></span></div>
+          <label for="historySearch" class="lbl-s" style="position:absolute;left:-9999px;">Rechercher</label>
+          <input id="historySearch" type="search" class="input-field" placeholder="Rechercher un client, une adresse, un n°…" />
+        </div>
+        <div id="historyList" class="col"></div>
+      </div>
+
+      <!-- TAB PROFIL -->
+      <div id="view-profil" class="app-tab hidden">
+        <button type="button" data-action="tab" data-tab="plus" class="btn-secondary btn-sm pressable mb12">← Plus</button>
+        <div class="card mb12">
+          <div class="row between" style="align-items:flex-start;margin-bottom:12px;">
+            <div><div id="profileName" style="font-size:18px;font-weight:900;"></div><div id="profileEmail" class="small muted"></div></div>
+            <span id="profilePlanTag" class="badge-plan"></span>
+          </div>
+          <div class="soft-box mb12">
+            <div>Forfait actif : <strong id="profilePlan"></strong></div>
+            <div style="margin-top:4px;">Quota IA : <strong id="profileQuota"></strong></div>
+            <div id="profileBilling" class="ok" style="margin-top:4px;font-weight:700;"></div>
+          </div>
+          <button type="button" data-action="open-plans" class="btn-primary pressable w100 mb8">Changer de forfait ou régler l'abonnement</button>
+          <button type="button" data-action="logout" class="btn-secondary pressable w100">Déconnexion / Retour accueil</button>
+        </div>
+
+        <div class="card mb12">
+          <h3 class="title">Mon entreprise (en-tête des devis)</h3>
+          <form id="companyForm" class="col" style="gap:8px;" autocomplete="off">
+            <div><label class="lbl-s" for="co-name">Raison sociale</label><input id="co-name" class="input-field" /></div>
+            <div><label class="lbl-s" for="co-address">Adresse</label><input id="co-address" class="input-field" /></div>
+            <div class="grid2">
+              <div><label class="lbl-s" for="co-siret">SIRET</label><input id="co-siret" class="input-field" inputmode="numeric" /></div>
+              <div><label class="lbl-s" for="co-phone">Téléphone</label><input id="co-phone" class="input-field" type="tel" /></div>
+            </div>
+            <div><label class="lbl-s" for="co-email">Email</label><input id="co-email" class="input-field" type="email" /></div>
+            <div class="tiny muted">Enregistré automatiquement.</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="title">Données</h3>
+          <p class="small muted" style="margin:0 0 10px;">Tout est stocké sur cet appareil. Exportez régulièrement une sauvegarde (forfaits Premium et Entreprise).</p>
+          <div class="grid2">
+            <button type="button" data-action="export" class="btn-secondary pressable">Exporter (JSON)</button>
+            <button type="button" data-action="import" class="btn-secondary pressable">Importer</button>
+          </div>
+          <input id="importFile" type="file" accept="application/json,.json" class="hidden" />
+          <button type="button" data-action="wipe" class="btn-secondary pressable w100 mt8" style="color:#dc2626;">Effacer toutes les données de l'appareil</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NAV ==================== -->
+  <nav id="bottomNav" class="bottom-nav hidden" aria-label="Menu principal">
+    <button type="button" class="bnav-item active" data-action="tab" data-tab="devis"><span class="nav-icon-badge ic-devis" style="position:relative;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><span>Devis</span></button>
+    <button type="button" class="bnav-item" data-action="tab" data-tab="agenda"><span class="nav-icon-badge ic-hist" style="position:relative;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span id="agendaBadge" class="hidden" style="position:absolute;top:-5px;right:-6px;min-width:16px;height:16px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;"></span></span><span>Agenda</span></button>
+    <button type="button" class="bnav-item" data-action="tab" data-tab="outils"><span class="nav-icon-badge ic-outils" style="position:relative;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span>Outils</span></button>
+    <button type="button" class="bnav-item" data-action="tab" data-tab="ia"><span class="nav-icon-badge ic-ia" style="position:relative;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span><span>IA</span></button>
+    <button type="button" class="bnav-item" data-action="tab" data-tab="plus"><span class="nav-icon-badge ic-profil" style="position:relative;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span><span>Plus</span></button>
+  </nav>
+
+  <!-- ==================== MODALE FORFAITS ==================== -->
+  <div id="plansModal" class="modal-backdrop" data-backdrop role="dialog" aria-modal="true" aria-labelledby="plansTitle">
+    <div class="modal-box">
+      <div class="row between mb12"><h3 id="plansTitle" style="margin:0;font-size:17px;font-weight:800;">Forfaits Artefact</h3><button type="button" data-action="close-modal" class="btn-secondary btn-sm pressable" aria-label="Fermer">✕</button></div>
+      <div class="row mb12">
+        <button type="button" data-action="cycle" data-cycle="monthly" class="seg-btn pressable active">Mensuel</button>
+        <button type="button" data-action="cycle" data-cycle="yearly" class="seg-btn pressable">Annuel (-15%)</button>
+      </div>
+      <div id="modalPlansList" class="col mb12"></div>
+      <button type="button" data-action="to-checkout" class="btn-primary pressable w100">Continuer avec ce forfait →</button>
+    </div>
+  </div>
+
+  <div id="eventModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="eventTitleH">
+    <div class="modal-box">
+      <div class="row between mb12"><h3 id="eventTitleH" style="margin:0;font-size:17px;font-weight:800;">Nouvelle entrée</h3><button type="button" data-action="close-modal" class="btn-secondary btn-sm pressable" aria-label="Fermer">✕</button></div>
+      <form id="eventForm" class="col" style="gap:9px;">
+        <div><label class="lbl-s" for="ev-title">Titre</label><input id="ev-title" required class="input-field" placeholder="Ex. Chantier Martin — peinture salon" /></div>
+        <div class="grid2">
+          <div><label class="lbl-s" for="ev-date">Date</label><input id="ev-date" type="date" required class="input-field" /></div>
+          <div><label class="lbl-s" for="ev-time">Heure (optionnel)</label><input id="ev-time" type="time" class="input-field" /></div>
+        </div>
+        <div class="grid2">
+          <div><label class="lbl-s" for="ev-type">Type</label><select id="ev-type" class="input-field"><option value="chantier">Chantier</option><option value="rdv">Rendez-vous</option><option value="rappel">Rappel</option><option value="note">Note</option></select></div>
+          <div><label class="lbl-s" for="ev-quote">Devis lié</label><select id="ev-quote" class="input-field"></select></div>
+        </div>
+        <div><label class="lbl-s" for="ev-note">Note</label><textarea id="ev-note" rows="3" class="input-field" placeholder="Code d'accès, couleur choisie, matériel à prévoir…"></textarea></div>
+        <button type="submit" class="btn-primary pressable w100">Enregistrer</button>
+        <button type="button" id="ev-delete" data-action="event-delete" class="btn-secondary pressable w100 hidden" style="color:#dc2626;">Supprimer</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="clientModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="clientTitleH">
+    <div class="modal-box">
+      <div class="row between mb12"><h3 id="clientTitleH" style="margin:0;font-size:17px;font-weight:800;">Nouveau client</h3><button type="button" data-action="close-modal" class="btn-secondary btn-sm pressable" aria-label="Fermer">✕</button></div>
+      <form id="clientForm" class="col" style="gap:9px;">
+        <div><label class="lbl-s" for="cl-name">Nom</label><input id="cl-name" required class="input-field" placeholder="Mme Martin" /></div>
+        <div class="grid2">
+          <div><label class="lbl-s" for="cl-phone">Téléphone</label><input id="cl-phone" type="tel" class="input-field" /></div>
+          <div><label class="lbl-s" for="cl-email">Email</label><input id="cl-email" type="email" class="input-field" /></div>
+        </div>
+        <div><label class="lbl-s" for="cl-address">Adresse du chantier</label><input id="cl-address" class="input-field" /></div>
+        <div><label class="lbl-s" for="cl-note">Note</label><textarea id="cl-note" rows="2" class="input-field"></textarea></div>
+        <button type="submit" class="btn-primary pressable w100">Enregistrer</button>
+        <button type="button" id="cl-delete" data-action="client-delete" class="btn-secondary pressable w100 hidden" style="color:#dc2626;">Supprimer</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirmMsg">
+    <div class="modal-box">
+      <p id="confirmMsg" style="margin:0 0 14px;font-size:14px;line-height:1.45;"></p>
+      <div class="grid2"><button type="button" data-action="confirm-no" class="btn-secondary pressable">Annuler</button><button type="button" data-action="confirm-yes" class="btn-primary pressable">Confirmer</button></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE ACTIVATION / PAIEMENT ==================== -->
+  <div id="checkoutModal" class="modal-backdrop" data-backdrop role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-box">
+      <div class="row between mb12">
+        <div><span class="badge-plan" id="checkoutBadge"></span><h3 id="checkoutTitle" style="margin:4px 0 0;font-size:17px;font-weight:900;">Activer votre forfait</h3></div>
+        <button type="button" data-action="close-modal" class="btn-secondary btn-sm pressable" aria-label="Fermer">✕</button>
+      </div>
+      <div class="soft-box mb12" style="font-size:12.5px;">
+        <div class="kv"><span class="muted">Compte :</span><strong id="coEmail">—</strong></div>
+        <div class="kv"><span class="muted">Formule :</span><strong id="coPlan"></strong></div>
+        <div class="kv ok" style="font-size:14px;margin-top:4px;padding-top:4px;border-top:1px dashed var(--border-soft);"><strong>Total :</strong><strong id="coPrice"></strong></div>
+      </div>
+      <div id="coStripe" class="col hidden" style="gap:8px;">
+        <p class="small muted" style="margin:0;">Le paiement se fait sur la page sécurisée Stripe : Artefact ne voit et ne stocke jamais vos données bancaires.</p>
+        <button type="button" data-action="pay-stripe" class="btn-primary pressable w100">Payer avec Stripe →</button>
+      </div>
+      <div id="coDemo" class="col hidden" style="gap:8px;">
+        <div class="warn"><strong>Mode démonstration.</strong> Aucun paiement n'est configuré dans cette version : aucune carte n'est demandée ni débitée. Le forfait est simplement activé sur cet appareil pour tester l'application.</div>
+        <button type="button" data-action="activate-demo" class="btn-primary pressable w100">Activer en mode démo (0 €)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Document imprimable -->
+<div id="printDoc" aria-hidden="true"></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

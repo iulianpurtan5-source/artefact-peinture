@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Artefact</string>
+    <string name="title_activity_main">Artefact</string>
+    <string name="package_name">com.artefact.peinture</string>
+    <string name="custom_url_scheme">com.artefact.peinture</string>
+</resources>
